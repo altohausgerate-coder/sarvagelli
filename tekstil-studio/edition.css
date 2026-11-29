@@ -237,13 +237,15 @@
 .team-section { background: #eee9e1; }
 .team-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, var(--team-portrait-width, 340px));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 55vw);
   align-items: center;
-  gap: clamp(24px, 6vw, 84px);
-  max-width: 1120px;
-  padding-block: clamp(44px, 6.3vw, 88px);
+  width: 100%;
+  padding-inline: max(var(--gutter), calc((100% - 1480px) / 2)) 0;
 }
-.team-section--page { --team-portrait-width: 360px; }
+.team-intro {
+  padding-block: clamp(44px, 6vw, 88px);
+  padding-inline-end: clamp(24px, 5vw, 76px);
+}
 .team-intro > :is(h1, h2) {
   font-size: clamp(34px, 4.6vw, 64px);
   letter-spacing: -.045em;
@@ -258,17 +260,17 @@
 .team-intro .action { margin-top: 22px; }
 .team-portrait { min-width: 0; }
 .team-portrait-image {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 5 / 6;
   overflow: hidden;
 }
 .team-portrait-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: center 28%;
 }
 .team-portrait figcaption {
-  padding-block: 13px 8px;
+  padding-block: 13px 16px;
   border-bottom: 1px solid #73624c56;
   font-size: clamp(18px, 2vw, 25px);
   line-height: 1.25;
@@ -372,9 +374,12 @@ img[src*="sea-breeze-grand-hotel-"], img[src*="sea-breeze-grand-interior-"] { fi
   .scroll-projects .project-frame--inset { --frame-margin-x: 5%; --frame-margin-y: 5%; }
   .team-layout {
     grid-template-columns: minmax(0, 1fr);
-    max-width: calc(320px + 2 * var(--gutter));
-    padding-block: 40px 48px;
+    gap: 24px;
+    max-width: 520px;
+    padding: 40px var(--gutter) 48px;
   }
+  .team-intro { padding: 0; }
+  .team-portrait-image { aspect-ratio: 4 / 5; }
   .team-intro .action { margin-top: 14px; }
   .portfolio-overview { grid-template-columns: 1fr; }
   .portfolio-overview-copy { grid-area: auto; }
