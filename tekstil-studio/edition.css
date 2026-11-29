@@ -46,8 +46,8 @@
 }
 .portfolio-title {
   font-family: var(--site-font);
-  font-size: clamp(38px, min(7.8vw, 14vh), 125px);
-  font-size: clamp(38px, min(7.8vw, 14svh), 125px);
+  font-size: clamp(32px, min(6.25vw, 11.2vh), 100px);
+  font-size: clamp(32px, min(6.25vw, 11.2svh), 100px);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -.04em;
@@ -384,7 +384,7 @@ img[src*="sea-breeze-grand-hotel-"], img[src*="sea-breeze-grand-interior-"] { fi
   .portfolio-overview { grid-template-columns: 1fr; }
   .portfolio-overview-copy { grid-area: auto; }
   .portfolio-overview-photo { max-width: none; aspect-ratio: 4 / 3; }
-  .portfolio-title { font-size: clamp(32px, 9.8vw, 62px); }
+  .portfolio-title { font-size: clamp(27px, 8vw, 50px); }
   .hero-title-line + .hero-title-line { margin-inline-start: clamp(0px, 6vw, 38px); }
   .project-frame figcaption { grid-template-columns: 1fr; }
   .project-frame { background-position: 42% center; }
