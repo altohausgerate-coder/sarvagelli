@@ -25,11 +25,9 @@
   --menu-gold: #f2d4a6;
   --menu-scrim: #14221dc4;
   --menu-main: #344943;
-  --menu-projects: #3d5248;
   --menu-products: #71594a;
   --menu-brands: #60513f;
   --menu-perspectives: #5b4e5d;
-  --menu-company: #4b6254;
   --menu-hover-duration: 200ms;
   --menu-actions-slot: 110px;
 }
@@ -164,7 +162,6 @@
 }
 .menu-content:not([inert]) { opacity: 1; visibility: visible; }
 .menu-content:not([inert]) .drawer-content { pointer-events: auto; }
-.menu-content[data-panel="company"] { --menu-pitch: 67px; }
 .drawer-content {
   max-width: 470px;
   height: 100%;
@@ -179,7 +176,7 @@
 .drawer-links { display: grid; align-items: start; }
 .drawer-links.drawer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .drawer-columns > a { grid-column: 1 / -1; }
-.menu-content:is([data-panel="products"], [data-panel="projects"]) .drawer-content { max-width: 750px; }
+.menu-content[data-panel="products"] .drawer-content { max-width: 750px; }
 .drawer-link-group + .drawer-link-group { margin-top: 22px; }
 .drawer-columns .drawer-link-group { margin-top: 0; }
 .drawer-link-group h3 { color: var(--menu-gold); font: 650 11px/1.5 var(--site-font); letter-spacing: .1em; text-transform: uppercase; }
@@ -266,8 +263,8 @@
   .masthead.has-editorial-menu { grid-template-columns: auto auto; padding-block: 10px 3px; row-gap: 3px; }
   .has-editorial-menu .editorial-actions { grid-column: 2; grid-row: 1; }
   .has-editorial-menu .desktop-nav { display: flex; grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 8px; border-top: 1px solid currentColor; }
-  .has-editorial-menu .desktop-nav button { min-height: 40px; }
-  .has-editorial-menu .desktop-nav button:not([data-group="projects"], [data-group="products"], [data-group="brands"]) { display: none; }
+  .has-editorial-menu .desktop-nav .editorial-section-button { min-height: 40px; }
+  .has-editorial-menu .desktop-nav .editorial-section-button:not([data-group="projects"], [data-group="products"], [data-group="brands"]) { display: none; }
   .drawer-top { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; min-height: 0; padding-right: 76px; }
   .drawer-primary { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; }
   .drawer-primary :is(a, button) { min-height: 32px; white-space: normal; }

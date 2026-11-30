@@ -4,14 +4,7 @@ const desktopLinks = editorialHeader?.querySelector('.desktop-nav');
 if (editorialHeader && desktopLinks && typeof HTMLDialogElement !== 'undefined') {
   const menu = {
     main: { label: 'Menyu', items: [] },
-    projects: { label: 'Layihələr', columns: true, items: [
-      ['Bütün layihələr', 'layiheler.html'],
-      ['Hotel və istirahət', 'layiheler.html?category=hospitality', 'Layihə növləri'],
-      ['İctimai məkan', 'layiheler.html?category=public', 'Layihə növləri'],
-      ['Restoran və ticarət', 'layiheler.html?category=retail', 'Layihə növləri'],
-      ...['Bakı', 'Nardaran', 'Bilgəh', 'Laçın', 'Xankəndi', 'Zəngilan', 'Şəki'].map(place =>
-        [place, 'layiheler.html?location=' + encodeURIComponent(place), 'Məkanlar']),
-    ] },
+    projects: { label: 'Layihələr', href: 'layiheler.html' },
     products: { label: 'Məhsullar', columns: true, items: [
       ['Bütün məhsullar', 'mehsullar.html'],
       ['Pərdələr', 'mehsul-perde.html', 'Pəncərə sistemləri'],
@@ -25,14 +18,7 @@ if (editorialHeader && desktopLinks && typeof HTMLDialogElement !== 'undefined')
       ['Dizayn parçaları', 'mehsul-dizayn.html', 'Tekstil'],
       ['Açıq məkan tekstili', 'mehsul-outdoor.html', 'Tekstil'],
     ] },
-    company: { label: 'Haqqımızda', columns: true, items: [
-      ['Sarvagelli haqqında', 'haqqimizda.html', 'Şirkət'],
-      ['Tarixçə', 'tarixce.html', 'Şirkət'],
-      ['Komanda', 'komanda.html', 'Şirkət'],
-      ['Əlaqə səhifəsi', 'elaqe.html', 'Əlaqə'],
-      ['+994 50 555 17 87', 'tel:+994505551787', 'Əlaqə'],
-      ['info@sarvagelli.com', 'mailto:info@sarvagelli.com', 'Əlaqə'],
-    ] },
+    company: { label: 'Haqqımızda', href: 'haqqimizda.html' },
     brands: { label: 'Brendlər', items: [
       ['Sarvagelli Hospitality', 'brendler.html#sarvagelli-hospitality'],
       ['Atelier Bespoke', 'brendler.html#atelier-bespoke'],
@@ -148,7 +134,7 @@ if (editorialHeader && desktopLinks && typeof HTMLDialogElement !== 'undefined')
       (sections.get(group) || list).append(link);
     }
     if (key === 'main') {
-      list.append(makeLink('Ana səhifə', 'index.html'), ...headerItems.map(group => groupButton(group, menu[group].label, 'drawer-main-link')));
+      list.append(makeLink('Ana səhifə', 'index.html'), ...headerItems.map(group => groupControl(group, 'drawer-main-link')));
     }
     if (key === 'search') {
       const form = document.createElement('form');
@@ -227,14 +213,25 @@ if (editorialHeader && desktopLinks && typeof HTMLDialogElement !== 'undefined')
     return button;
   }
 
-  desktopLinks.replaceChildren(...headerItems.map(key => groupButton(key, menu[key].label)));
-  primary.append(...headerItems.map(key => groupButton(key, menu[key].label)));
+  function groupControl(key, className = 'editorial-section-button') {
+    const { label, href } = menu[key];
+    if (!href) return groupButton(key, label, className);
+    const link = makeLink(label, href);
+    link.className = className;
+    link.dataset.group = key;
+    return link;
+  }
+
+  desktopLinks.replaceChildren(...headerItems.map(key => groupControl(key)));
+  primary.append(...headerItems.map(key => groupControl(key)));
   headerActions.append(groupButton('main', 'Menyu', 'editorial-menu-button'), groupButton('search', '', 'menu-search'));
   const closeText = makeButton('Bağla', 'drawer-text-close', 'Menyunu bağla');
   drawerActions.append(closeText, groupButton('search', '', 'menu-search'));
   editorialHeader.append(headerActions);
   editorialHeader.classList.add('has-editorial-menu');
-  for (const key of Object.keys(menu)) panels.set(key, buildPanel(key));
+  for (const [key, item] of Object.entries(menu)) {
+    if (!item.href) panels.set(key, buildPanel(key));
+  }
   drawer.append(...panels.values());
   measurePanels();
   document.fonts?.ready.then(scheduleMeasure);
